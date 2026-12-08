@@ -1,0 +1,14 @@
+﻿*.csv
+*.parquet
+*.dbc
+*.dbf
+*.zip
+__pycache__/
+.venv/
+venv/
+data/raw/**/dados_*/
+data/raw/**/brdwgd_zenodo/
+data/raw/climate/parquets/
+data/interim/
+data/processed/
+_tmp_*.py
