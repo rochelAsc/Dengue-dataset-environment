@@ -7,7 +7,7 @@ Project docs (`00`–`09`) previously lived under `Artigos Dengue/docs/`. Code/d
 | Old | New |
 |---|---|
 | `Artigos Dengue/docs/*` | `docs/project/*` |
-| `Artigos Dengue/historico/*` | `docs/archive/*` |
+| `Artigos Dengue/historico/*` | `docs/archive/*` (local-only; gitignored) |
 | `Datasets do Artigo Dengue/*.py` (root phases/audit) | `src/dengue_panel/{assemble,audit}/` |
 | `Datasets do Artigo Dengue/DATASET DENGUE/` | `data/raw/dengue/` (+ scripts in `src/dengue_panel/dengue/`) |
 | `Datasets do Artigo Dengue/DATASET CLIMA/` | `data/raw/climate/` |

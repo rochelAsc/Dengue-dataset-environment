@@ -2,8 +2,6 @@
 
 Municipality × CDC epidemiological-week analytical panel for **Brazil dengue 2000–2025** (SINAN + climate + population + socioenvironmental covariates).
 
-Target venue for the dataset paper: **SBBD Dataset Showcase Workshop (DSW)** — see [`docs/paper/dsw/OUTLINE.md`](docs/paper/dsw/OUTLINE.md).
-
 ## Layout
 
 | Path | Content |
@@ -14,12 +12,11 @@ Target venue for the dataset paper: **SBBD Dataset Showcase Workshop (DSW)** —
 | `data/processed/` | Principal parquet + version backups |
 | `data/external/` | Reference artifacts (e.g. imputation map) |
 | `docs/project/` | Living docs `00`–`09` |
-| `docs/paper/dsw/` | DSW outline + Zenodo deposit list |
-| `docs/archive/` | Legacy HANDOFFs |
-| `analysis/` | Figure scripts for DSW validation |
+| `deposit/` | Zenodo upload script + package sidecars |
 | `_superseded/` | Quarantined scripts (**do not run**) |
 
-`*.csv` / `*.parquet` stay gitignored; publish bulk data via Zenodo (see [`docs/paper/dsw/ZENODO_DEPOSIT.md`](docs/paper/dsw/ZENODO_DEPOSIT.md)).
+`*.csv` / `*.parquet` stay gitignored; publish bulk data via Zenodo (see [`deposit/zenodo_package/README_ZENODO.md`](deposit/zenodo_package/README_ZENODO.md)).  
+Paper drafts and related local workspace stay out of this repository.
 
 ## Setup
 
