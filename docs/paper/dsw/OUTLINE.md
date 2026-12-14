@@ -2,9 +2,11 @@
 
 **Working title (PT):** Painel município–semana epidemiológica de dengue, clima e covariáveis socioambientais para o Brasil (2000–2025)
 
-**Venue:** [SBBD Dataset Showcase Workshop (DSW)](https://sbbd.org.br/2026/dsw-en/)  
+**Venue:** [SBBD Dataset Showcase Workshop (DSW)](https://sbbd.org.br/2026/dsw-en/) (outline retained; primary CS target now **JIDM** — see [`ZENODO_DEPOSIT.md`](ZENODO_DEPOSIT.md))  
 **Format:** SBC template, 6–10 pages + ≤2 for ack/refs; PT/EN/ES + English abstract  
-**Contribution type:** curated multi-source analytical panel (data engineering / e-Science), not a modeling paper
+**Contribution type:** curated multi-source analytical panel (data engineering / e-Science), not a modeling paper  
+**Dataset DOI:** https://doi.org/10.5281/zenodo.25153215 (concept: https://doi.org/10.5281/zenodo.25153214)  
+**Record:** https://zenodo.org/records/25153215
 
 ## Abstract framing (EN, draft)
 
@@ -19,7 +21,7 @@ We release a municipality × CDC epidemiological-week panel for Brazil (2000–2
 | Quantitative + missingness | `docs/project/00`, `09` | 4 Dataset characterization |
 | Novelty / curation value | `docs/project/06…/02XX` | 2.x Harmonization challenges |
 | Limitations + reuse ideas | `docs/project/02` §7 | 5 Usage notes & RQs |
-| Public URL | Zenodo (see `ZENODO_DEPOSIT.md`) | Availability |
+| Public URL | Zenodo https://doi.org/10.5281/zenodo.25153215 | Availability |
 | Technical validation figures | `docs/project/00` §7.2 | 4.x Validation (sanity only) |
 | Use of AI (mandatory) | — | Unnumbered before References |
 
@@ -39,7 +41,7 @@ We release a municipality × CDC epidemiological-week panel for Brazil (2000–2
 
 ## Writing order
 
-1. Freeze Zenodo package + checksums  
+1. [x] Freeze Zenodo package + checksums + publish DOI (`10.5281/zenodo.25153215`)  
 2. Data Records tables from fingerprint + doc 09  
 3. Methods compress from doc 01 (CS voice: integration/provenance)  
 4. Validation + figures  
