@@ -29,3 +29,23 @@ deposit/zenodo_package/zenodo_published.json
 
 token.txt
 
+
+# JIDM template archive (sources unpacked under docs/paper/jidm/manuscript/)
+Template_JIDM_2024.zip
+
+
+# LaTeX build artifacts (JIDM)
+docs/paper/jidm/manuscript/*.pdf
+docs/paper/jidm/manuscript/*.aux
+docs/paper/jidm/manuscript/*.log
+docs/paper/jidm/manuscript/*.out
+docs/paper/jidm/manuscript/*.fls
+docs/paper/jidm/manuscript/*.fdb_latexmk
+docs/paper/jidm/manuscript/*.xdv
+docs/paper/jidm/manuscript/*.bbl
+docs/paper/jidm/manuscript/*.blg
+
+
+# Local / paper workspace (not for public repo)
+docs/archive/
+docs/paper/
