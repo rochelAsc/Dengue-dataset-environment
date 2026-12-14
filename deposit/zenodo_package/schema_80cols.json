@@ -1,0 +1,329 @@
+{
+  "dataset": "base_analitica_dengue_2000_2025",
+  "ncols": 80,
+  "nrows": 7604415,
+  "sum_casos_confirmados": 21587091,
+  "n_municipios": 5571,
+  "columns": [
+    {
+      "name": "cod_mun",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "ano_epi",
+      "type": "INTEGER"
+    },
+    {
+      "name": "sem_epi",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_notificados",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_confirmados",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_descartados",
+      "type": "INTEGER"
+    },
+    {
+      "name": "obitos_dengue",
+      "type": "INTEGER"
+    },
+    {
+      "name": "obitos_outras",
+      "type": "INTEGER"
+    },
+    {
+      "name": "hospitalizados",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_sexo_fem",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_sexo_ign",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_sexo_mas",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_1_4",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_10_14",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_15_19",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_20_29",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_30_39",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_40_49",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_5_9",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_50_59",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_60_69",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_70_79",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_80mais",
+      "type": "INTEGER"
+    },
+    {
+      "name": "casos_idade_menor1",
+      "type": "INTEGER"
+    },
+    {
+      "name": "tmax_mean",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmin_mean",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmed_mean",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pr_sum",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "rh_mean",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "rs_mean",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "eto_sum",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "n_dias",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "n_dias_tmax",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "n_dias_pr",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "populacao_total",
+      "type": "BIGINT"
+    },
+    {
+      "name": "pib_mil_reais",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "idhm",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "gini",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "area_km2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "densidade_hab_km2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "nome_municipio",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "uf_sigla",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "uf_nome",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "regiao_sigla",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "regiao_nome",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "cod_mesorregiao",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "nome_mesorregiao",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "cod_microrregiao",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "nome_microrregiao",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "incidencia_100k",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pib_per_capita",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "clima_source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "eto_source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_transition_week",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "sinan_status",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "pib_source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "tmax_mean_lag1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmax_mean_lag2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmax_mean_lag3",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmax_mean_lag4",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmin_mean_lag1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmin_mean_lag2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmin_mean_lag3",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmin_mean_lag4",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmed_mean_lag1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmed_mean_lag2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmed_mean_lag3",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmed_mean_lag4",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pr_sum_lag1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pr_sum_lag2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pr_sum_lag3",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "pr_sum_lag4",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "rh_mean_lag1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "rh_mean_lag2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "rh_mean_lag3",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "rh_mean_lag4",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "eto_sum_lag1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "eto_sum_lag2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "eto_sum_lag3",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "eto_sum_lag4",
+      "type": "DOUBLE"
+    }
+  ]
+}

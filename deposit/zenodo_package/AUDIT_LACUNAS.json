@@ -1,0 +1,1815 @@
+{
+  "principal": "data/processed/base_analitica_dengue_2000_2025.parquet",
+  "method": "duckdb read_parquet aggregates",
+  "integrity": {
+    "ncols": {
+      "observed": 80,
+      "expected": 80,
+      "ok": true
+    },
+    "nrows": {
+      "observed": 7604415,
+      "expected": 7604415,
+      "ok": true
+    },
+    "n_municipios": {
+      "observed": 5571,
+      "expected": 5571,
+      "ok": true
+    },
+    "unique_keys": {
+      "observed": 7604415,
+      "nrows": 7604415,
+      "ok": true
+    },
+    "sum_casos_confirmados": {
+      "observed": 21587091,
+      "expected": 21587091,
+      "ok": true
+    },
+    "columns": [
+      "cod_mun",
+      "ano_epi",
+      "sem_epi",
+      "casos_notificados",
+      "casos_confirmados",
+      "casos_descartados",
+      "obitos_dengue",
+      "obitos_outras",
+      "hospitalizados",
+      "casos_sexo_fem",
+      "casos_sexo_ign",
+      "casos_sexo_mas",
+      "casos_idade_1_4",
+      "casos_idade_10_14",
+      "casos_idade_15_19",
+      "casos_idade_20_29",
+      "casos_idade_30_39",
+      "casos_idade_40_49",
+      "casos_idade_5_9",
+      "casos_idade_50_59",
+      "casos_idade_60_69",
+      "casos_idade_70_79",
+      "casos_idade_80mais",
+      "casos_idade_menor1",
+      "tmax_mean",
+      "tmin_mean",
+      "tmed_mean",
+      "pr_sum",
+      "rh_mean",
+      "rs_mean",
+      "eto_sum",
+      "n_dias",
+      "n_dias_tmax",
+      "n_dias_pr",
+      "populacao_total",
+      "pib_mil_reais",
+      "idhm",
+      "gini",
+      "area_km2",
+      "densidade_hab_km2",
+      "nome_municipio",
+      "uf_sigla",
+      "uf_nome",
+      "regiao_sigla",
+      "regiao_nome",
+      "cod_mesorregiao",
+      "nome_mesorregiao",
+      "cod_microrregiao",
+      "nome_microrregiao",
+      "incidencia_100k",
+      "pib_per_capita",
+      "clima_source",
+      "eto_source",
+      "is_transition_week",
+      "sinan_status",
+      "pib_source",
+      "tmax_mean_lag1",
+      "tmax_mean_lag2",
+      "tmax_mean_lag3",
+      "tmax_mean_lag4",
+      "tmin_mean_lag1",
+      "tmin_mean_lag2",
+      "tmin_mean_lag3",
+      "tmin_mean_lag4",
+      "tmed_mean_lag1",
+      "tmed_mean_lag2",
+      "tmed_mean_lag3",
+      "tmed_mean_lag4",
+      "pr_sum_lag1",
+      "pr_sum_lag2",
+      "pr_sum_lag3",
+      "pr_sum_lag4",
+      "rh_mean_lag1",
+      "rh_mean_lag2",
+      "rh_mean_lag3",
+      "rh_mean_lag4",
+      "eto_sum_lag1",
+      "eto_sum_lag2",
+      "eto_sum_lag3",
+      "eto_sum_lag4"
+    ]
+  },
+  "null_profile": [
+    {
+      "column": "pib_mil_reais",
+      "nulls": 1191654,
+      "null_pct": 15.6706
+    },
+    {
+      "column": "pib_per_capita",
+      "nulls": 1191654,
+      "null_pct": 15.6706
+    },
+    {
+      "column": "pib_source",
+      "nulls": 1191654,
+      "null_pct": 15.6706
+    },
+    {
+      "column": "tmed_mean_lag4",
+      "nulls": 92226,
+      "null_pct": 1.2128
+    },
+    {
+      "column": "tmed_mean_lag3",
+      "nulls": 86655,
+      "null_pct": 1.1395
+    },
+    {
+      "column": "tmax_mean_lag4",
+      "nulls": 83634,
+      "null_pct": 1.0998
+    },
+    {
+      "column": "tmed_mean_lag1",
+      "nulls": 81084,
+      "null_pct": 1.0663
+    },
+    {
+      "column": "tmed_mean_lag2",
+      "nulls": 81084,
+      "null_pct": 1.0663
+    },
+    {
+      "column": "tmax_mean_lag3",
+      "nulls": 78063,
+      "null_pct": 1.0265
+    },
+    {
+      "column": "tmin_mean_lag4",
+      "nulls": 77190,
+      "null_pct": 1.0151
+    },
+    {
+      "column": "tmed_mean",
+      "nulls": 75513,
+      "null_pct": 0.993
+    },
+    {
+      "column": "eto_sum_lag4",
+      "nulls": 75060,
+      "null_pct": 0.9871
+    },
+    {
+      "column": "rh_mean_lag4",
+      "nulls": 73968,
+      "null_pct": 0.9727
+    },
+    {
+      "column": "tmax_mean_lag1",
+      "nulls": 72492,
+      "null_pct": 0.9533
+    },
+    {
+      "column": "tmax_mean_lag2",
+      "nulls": 72492,
+      "null_pct": 0.9533
+    },
+    {
+      "column": "rs_mean",
+      "nulls": 72291,
+      "null_pct": 0.9506
+    },
+    {
+      "column": "tmin_mean_lag3",
+      "nulls": 71619,
+      "null_pct": 0.9418
+    },
+    {
+      "column": "eto_sum_lag3",
+      "nulls": 69489,
+      "null_pct": 0.9138
+    },
+    {
+      "column": "rh_mean_lag3",
+      "nulls": 68397,
+      "null_pct": 0.8994
+    },
+    {
+      "column": "tmax_mean",
+      "nulls": 66921,
+      "null_pct": 0.88
+    },
+    {
+      "column": "tmin_mean_lag1",
+      "nulls": 66048,
+      "null_pct": 0.8685
+    },
+    {
+      "column": "tmin_mean_lag2",
+      "nulls": 66048,
+      "null_pct": 0.8685
+    },
+    {
+      "column": "eto_sum_lag1",
+      "nulls": 63918,
+      "null_pct": 0.8405
+    },
+    {
+      "column": "eto_sum_lag2",
+      "nulls": 63918,
+      "null_pct": 0.8405
+    },
+    {
+      "column": "rh_mean_lag1",
+      "nulls": 62826,
+      "null_pct": 0.8262
+    },
+    {
+      "column": "rh_mean_lag2",
+      "nulls": 62826,
+      "null_pct": 0.8262
+    },
+    {
+      "column": "tmin_mean",
+      "nulls": 60477,
+      "null_pct": 0.7953
+    },
+    {
+      "column": "eto_sum",
+      "nulls": 58347,
+      "null_pct": 0.7673
+    },
+    {
+      "column": "rh_mean",
+      "nulls": 57255,
+      "null_pct": 0.7529
+    },
+    {
+      "column": "pr_sum_lag4",
+      "nulls": 55710,
+      "null_pct": 0.7326
+    },
+    {
+      "column": "pr_sum_lag3",
+      "nulls": 50139,
+      "null_pct": 0.6593
+    },
+    {
+      "column": "pr_sum_lag1",
+      "nulls": 44568,
+      "null_pct": 0.5861
+    },
+    {
+      "column": "pr_sum_lag2",
+      "nulls": 44568,
+      "null_pct": 0.5861
+    },
+    {
+      "column": "pr_sum",
+      "nulls": 38997,
+      "null_pct": 0.5128
+    },
+    {
+      "column": "n_dias",
+      "nulls": 38997,
+      "null_pct": 0.5128
+    },
+    {
+      "column": "n_dias_tmax",
+      "nulls": 38997,
+      "null_pct": 0.5128
+    },
+    {
+      "column": "n_dias_pr",
+      "nulls": 38997,
+      "null_pct": 0.5128
+    },
+    {
+      "column": "idhm",
+      "nulls": 20683,
+      "null_pct": 0.272
+    },
+    {
+      "column": "gini",
+      "nulls": 20683,
+      "null_pct": 0.272
+    },
+    {
+      "column": "area_km2",
+      "nulls": 19320,
+      "null_pct": 0.2541
+    },
+    {
+      "column": "densidade_hab_km2",
+      "nulls": 19320,
+      "null_pct": 0.2541
+    },
+    {
+      "column": "populacao_total",
+      "nulls": 12452,
+      "null_pct": 0.1637
+    },
+    {
+      "column": "incidencia_100k",
+      "nulls": 12452,
+      "null_pct": 0.1637
+    },
+    {
+      "column": "sinan_status",
+      "nulls": 11142,
+      "null_pct": 0.1465
+    },
+    {
+      "column": "uf_sigla",
+      "nulls": 1365,
+      "null_pct": 0.018
+    },
+    {
+      "column": "uf_nome",
+      "nulls": 1365,
+      "null_pct": 0.018
+    },
+    {
+      "column": "regiao_sigla",
+      "nulls": 1365,
+      "null_pct": 0.018
+    },
+    {
+      "column": "regiao_nome",
+      "nulls": 1365,
+      "null_pct": 0.018
+    },
+    {
+      "column": "nome_mesorregiao",
+      "nulls": 1365,
+      "null_pct": 0.018
+    },
+    {
+      "column": "nome_microrregiao",
+      "nulls": 1365,
+      "null_pct": 0.018
+    },
+    {
+      "column": "cod_mun",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "ano_epi",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "sem_epi",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_notificados",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_confirmados",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_descartados",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "obitos_dengue",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "obitos_outras",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "hospitalizados",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_sexo_fem",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_sexo_ign",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_sexo_mas",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_1_4",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_10_14",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_15_19",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_20_29",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_30_39",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_40_49",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_5_9",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_50_59",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_60_69",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_70_79",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_80mais",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "casos_idade_menor1",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "nome_municipio",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "cod_mesorregiao",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "cod_microrregiao",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "clima_source",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "eto_source",
+      "nulls": 0,
+      "null_pct": 0.0
+    },
+    {
+      "column": "is_transition_week",
+      "nulls": 0,
+      "null_pct": 0.0
+    }
+  ],
+  "flag_distributions": {
+    "eto_source": [
+      {
+        "value": "brdwgd_original",
+        "n": 6016680
+      },
+      {
+        "value": "brdwgd_zenodo",
+        "n": 1051407
+      },
+      {
+        "value": "hargreaves_calibrado",
+        "n": 525186
+      },
+      {
+        "value": "missing_2024_2025",
+        "n": 5571
+      },
+      {
+        "value": "missing_brdwgd_gap",
+        "n": 5571
+      }
+    ],
+    "clima_source": [
+      {
+        "value": "brdwgd_original",
+        "n": 6016680
+      },
+      {
+        "value": "brdwgd_zenodo",
+        "n": 1051407
+      },
+      {
+        "value": "nasa_power",
+        "n": 536328
+      }
+    ],
+    "pib_source": [
+      {
+        "value": "sidra_5938",
+        "n": 5827911
+      },
+      {
+        "value": null,
+        "n": 1191654
+      },
+      {
+        "value": "ibge_2022_2023",
+        "n": 584850
+      }
+    ],
+    "sinan_status": [
+      {
+        "value": "consolidated",
+        "n": 7298010
+      },
+      {
+        "value": "provisional",
+        "n": 295263
+      },
+      {
+        "value": null,
+        "n": 11142
+      }
+    ],
+    "is_transition_week": [
+      {
+        "value": "false",
+        "n": 7593273
+      },
+      {
+        "value": "true",
+        "n": 11142
+      }
+    ]
+  },
+  "eto_nulls_by_eto_source": [
+    {
+      "eto_source": "brdwgd_original",
+      "eto_nulls": 47205,
+      "n": 6016680
+    },
+    {
+      "eto_source": "missing_brdwgd_gap",
+      "eto_nulls": 5571,
+      "n": 5571
+    },
+    {
+      "eto_source": "missing_2024_2025",
+      "eto_nulls": 5571,
+      "n": 5571
+    },
+    {
+      "eto_source": "brdwgd_zenodo",
+      "eto_nulls": 0,
+      "n": 1051407
+    },
+    {
+      "eto_source": "hargreaves_calibrado",
+      "eto_nulls": 0,
+      "n": 525186
+    }
+  ],
+  "pib_nulls_by_ano_epi": [
+    {
+      "ano_epi": 1999,
+      "pib_nulls": 5571,
+      "n": 5571
+    },
+    {
+      "ano_epi": 2000,
+      "pib_nulls": 295263,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2001,
+      "pib_nulls": 295263,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2002,
+      "pib_nulls": 572,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2003,
+      "pib_nulls": 583,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2004,
+      "pib_nulls": 583,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2005,
+      "pib_nulls": 364,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2006,
+      "pib_nulls": 364,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2007,
+      "pib_nulls": 364,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2008,
+      "pib_nulls": 371,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2009,
+      "pib_nulls": 318,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2010,
+      "pib_nulls": 312,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2011,
+      "pib_nulls": 312,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2012,
+      "pib_nulls": 312,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2013,
+      "pib_nulls": 52,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2014,
+      "pib_nulls": 53,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2015,
+      "pib_nulls": 53,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2016,
+      "pib_nulls": 52,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2017,
+      "pib_nulls": 52,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2018,
+      "pib_nulls": 52,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2019,
+      "pib_nulls": 52,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2020,
+      "pib_nulls": 53,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2021,
+      "pib_nulls": 52,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2022,
+      "pib_nulls": 52,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2023,
+      "pib_nulls": 53,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2024,
+      "pib_nulls": 289692,
+      "n": 289692
+    },
+    {
+      "ano_epi": 2025,
+      "pib_nulls": 295263,
+      "n": 295263
+    },
+    {
+      "ano_epi": 2026,
+      "pib_nulls": 5571,
+      "n": 5571
+    }
+  ],
+  "expected_lacuna_tests": [
+    {
+      "test": "eto_sum null cells (~00 §6.1)",
+      "observed": 58347,
+      "expected": 58347,
+      "status": "confirmed"
+    },
+    {
+      "test": "eto_source=missing_2024_2025 rows",
+      "observed": 5571,
+      "expected": 5571,
+      "status": "confirmed"
+    },
+    {
+      "test": "eto_source=missing_brdwgd_gap rows",
+      "observed": 5571,
+      "expected": 5571,
+      "status": "confirmed"
+    },
+    {
+      "test": "eto_sum null where eto_source=brdwgd_original",
+      "observed": 47205,
+      "expected": 47205,
+      "status": "confirmed"
+    },
+    {
+      "test": "pib_mil_reais null cells (~00 §6.2)",
+      "observed": 1191654,
+      "expected": 1191654,
+      "status": "confirmed"
+    },
+    {
+      "test": "pib null share ano_epi=2000",
+      "observed_nulls": 295263,
+      "observed_pct": 100.0,
+      "expected": "near 100% for 2000/2001/2024/2025",
+      "status": "confirmed"
+    },
+    {
+      "test": "pib null share ano_epi=2001",
+      "observed_nulls": 295263,
+      "observed_pct": 100.0,
+      "expected": "near 100% for 2000/2001/2024/2025",
+      "status": "confirmed"
+    },
+    {
+      "test": "pib null share ano_epi=2024",
+      "observed_nulls": 289692,
+      "observed_pct": 100.0,
+      "expected": "near 100% for 2000/2001/2024/2025",
+      "status": "confirmed"
+    },
+    {
+      "test": "pib null share ano_epi=2025",
+      "observed_nulls": 295263,
+      "observed_pct": 100.0,
+      "expected": "near 100% for 2000/2001/2024/2025",
+      "status": "confirmed"
+    },
+    {
+      "test": "Guamare/RN 2012 pib_mil_reais < 0",
+      "observed": 52,
+      "expected": 52,
+      "status": "confirmed"
+    },
+    {
+      "test": "idhm null cells (~00 §6.3)",
+      "observed": 20683,
+      "expected": 20683,
+      "status": "confirmed"
+    },
+    {
+      "test": "gini null cells (approx same order as idhm)",
+      "observed": 20683,
+      "expected_approx": 20683,
+      "status": "confirmed"
+    },
+    {
+      "test": "transition week 1999-W52 present",
+      "observed_rows": 5571,
+      "expected": 5571,
+      "status": "confirmed"
+    },
+    {
+      "test": "transition week 2026-W01 present",
+      "observed_rows": 5571,
+      "expected": 5571,
+      "status": "confirmed"
+    }
+  ],
+  "climate_null_pct_by_ano_epi": {
+    "tmax_mean": [
+      {
+        "ano_epi": 1999,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2000,
+        "null_pct": 2.3447
+      },
+      {
+        "ano_epi": 2001,
+        "null_pct": 2.3447
+      },
+      {
+        "ano_epi": 2002,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2003,
+        "null_pct": 2.3447
+      },
+      {
+        "ano_epi": 2004,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2005,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2006,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2007,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2008,
+        "null_pct": 2.3447
+      },
+      {
+        "ano_epi": 2009,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2010,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2011,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2012,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2013,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2014,
+        "null_pct": 2.3447
+      },
+      {
+        "ano_epi": 2015,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2016,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2017,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2018,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2019,
+        "null_pct": 0.4667
+      },
+      {
+        "ano_epi": 2020,
+        "null_pct": 0.2642
+      },
+      {
+        "ano_epi": 2021,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2022,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2023,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2024,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2025,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2026,
+        "null_pct": 0.0
+      }
+    ],
+    "tmin_mean": [
+      {
+        "ano_epi": 1999,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2000,
+        "null_pct": 2.239
+      },
+      {
+        "ano_epi": 2001,
+        "null_pct": 2.239
+      },
+      {
+        "ano_epi": 2002,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2003,
+        "null_pct": 2.239
+      },
+      {
+        "ano_epi": 2004,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2005,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2006,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2007,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2008,
+        "null_pct": 2.239
+      },
+      {
+        "ano_epi": 2009,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2010,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2011,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2012,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2013,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2014,
+        "null_pct": 2.239
+      },
+      {
+        "ano_epi": 2015,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2016,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2017,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2018,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2019,
+        "null_pct": 0.359
+      },
+      {
+        "ano_epi": 2020,
+        "null_pct": 0.2032
+      },
+      {
+        "ano_epi": 2021,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2022,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2023,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2024,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2025,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2026,
+        "null_pct": 0.0
+      }
+    ],
+    "pr_sum": [
+      {
+        "ano_epi": 1999,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2000,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2001,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2002,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2003,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2004,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2005,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2006,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2007,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2008,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2009,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2010,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2011,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2012,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2013,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2014,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2015,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2016,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2017,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2018,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2019,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2020,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2021,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2022,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2023,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2024,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2025,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2026,
+        "null_pct": 0.0
+      }
+    ],
+    "rh_mean": [
+      {
+        "ano_epi": 1999,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2000,
+        "null_pct": 2.1862
+      },
+      {
+        "ano_epi": 2001,
+        "null_pct": 2.1862
+      },
+      {
+        "ano_epi": 2002,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2003,
+        "null_pct": 2.1862
+      },
+      {
+        "ano_epi": 2004,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2005,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2006,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2007,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2008,
+        "null_pct": 2.1862
+      },
+      {
+        "ano_epi": 2009,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2010,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2011,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2012,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2013,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2014,
+        "null_pct": 2.1862
+      },
+      {
+        "ano_epi": 2015,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2016,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2017,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2018,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2019,
+        "null_pct": 0.3052
+      },
+      {
+        "ano_epi": 2020,
+        "null_pct": 0.1727
+      },
+      {
+        "ano_epi": 2021,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2022,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2023,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2024,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2025,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2026,
+        "null_pct": 0.0
+      }
+    ],
+    "rs_mean": [
+      {
+        "ano_epi": 1999,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2000,
+        "null_pct": 2.4327
+      },
+      {
+        "ano_epi": 2001,
+        "null_pct": 2.4327
+      },
+      {
+        "ano_epi": 2002,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2003,
+        "null_pct": 2.4327
+      },
+      {
+        "ano_epi": 2004,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2005,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2006,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2007,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2008,
+        "null_pct": 2.4327
+      },
+      {
+        "ano_epi": 2009,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2010,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2011,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2012,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2013,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2014,
+        "null_pct": 2.4327
+      },
+      {
+        "ano_epi": 2015,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2016,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2017,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2018,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2019,
+        "null_pct": 0.5565
+      },
+      {
+        "ano_epi": 2020,
+        "null_pct": 0.315
+      },
+      {
+        "ano_epi": 2021,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2022,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2023,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2024,
+        "null_pct": 0.0
+      },
+      {
+        "ano_epi": 2025,
+        "null_pct": 1.8868
+      },
+      {
+        "ano_epi": 2026,
+        "null_pct": 0.0
+      }
+    ]
+  },
+  "climate_null_pct_by_regiao": {
+    "tmax_mean": [
+      {
+        "regiao": "S",
+        "null_pct": 1.2395,
+        "n": 1625715
+      },
+      {
+        "regiao": "CO",
+        "null_pct": 1.0183,
+        "n": 637455
+      },
+      {
+        "regiao": "NE",
+        "null_pct": 0.8637,
+        "n": 2448810
+      },
+      {
+        "regiao": "SE",
+        "null_pct": 0.7015,
+        "n": 2276820
+      },
+      {
+        "regiao": "N",
+        "null_pct": 0.5128,
+        "n": 614250
+      },
+      {
+        "regiao": null,
+        "null_pct": 0.5128,
+        "n": 1365
+      }
+    ],
+    "tmin_mean": [
+      {
+        "regiao": "S",
+        "null_pct": 1.1074,
+        "n": 1625715
+      },
+      {
+        "regiao": "NE",
+        "null_pct": 0.8637,
+        "n": 2448810
+      },
+      {
+        "regiao": "N",
+        "null_pct": 0.6877,
+        "n": 614250
+      },
+      {
+        "regiao": "SE",
+        "null_pct": 0.6072,
+        "n": 2276820
+      },
+      {
+        "regiao": "CO",
+        "null_pct": 0.5128,
+        "n": 637455
+      },
+      {
+        "regiao": null,
+        "null_pct": 0.5128,
+        "n": 1365
+      }
+    ],
+    "pr_sum": [
+      {
+        "regiao": "CO",
+        "null_pct": 0.5128,
+        "n": 637455
+      },
+      {
+        "regiao": "S",
+        "null_pct": 0.5128,
+        "n": 1625715
+      },
+      {
+        "regiao": null,
+        "null_pct": 0.5128,
+        "n": 1365
+      },
+      {
+        "regiao": "SE",
+        "null_pct": 0.5128,
+        "n": 2276820
+      },
+      {
+        "regiao": "N",
+        "null_pct": 0.5128,
+        "n": 614250
+      },
+      {
+        "regiao": "NE",
+        "null_pct": 0.5128,
+        "n": 2448810
+      }
+    ],
+    "rh_mean": [
+      {
+        "regiao": "CO",
+        "null_pct": 1.0183,
+        "n": 637455
+      },
+      {
+        "regiao": "NE",
+        "null_pct": 0.8637,
+        "n": 2448810
+      },
+      {
+        "regiao": "S",
+        "null_pct": 0.8431,
+        "n": 1625715
+      },
+      {
+        "regiao": "SE",
+        "null_pct": 0.56,
+        "n": 2276820
+      },
+      {
+        "regiao": "N",
+        "null_pct": 0.5128,
+        "n": 614250
+      },
+      {
+        "regiao": null,
+        "null_pct": 0.5128,
+        "n": 1365
+      }
+    ],
+    "rs_mean": [
+      {
+        "regiao": "N",
+        "null_pct": 1.7368,
+        "n": 614250
+      },
+      {
+        "regiao": "CO",
+        "null_pct": 1.1868,
+        "n": 637455
+      },
+      {
+        "regiao": "SE",
+        "null_pct": 0.8902,
+        "n": 2276820
+      },
+      {
+        "regiao": "NE",
+        "null_pct": 0.8637,
+        "n": 2448810
+      },
+      {
+        "regiao": "S",
+        "null_pct": 0.7771,
+        "n": 1625715
+      },
+      {
+        "regiao": null,
+        "null_pct": 0.5128,
+        "n": 1365
+      }
+    ]
+  },
+  "unexpected": [
+    {
+      "check": "eto_source=unknown",
+      "n": 0,
+      "status": "ok",
+      "note": "historical BUG-F2; should be 0 on live base"
+    },
+    {
+      "check": "populacao_total nulls",
+      "n": 12452,
+      "null_pct": 0.1637,
+      "status": "ok",
+      "note": "doc suggests ~100% coverage; tiny transition-week NaNs may be ok"
+    },
+    {
+      "check": "tmax_mean yearly null_pct",
+      "status": "ok",
+      "note": "no year >5% null outside 1999/2026"
+    },
+    {
+      "check": "tmin_mean yearly null_pct",
+      "status": "ok",
+      "note": "no year >5% null outside 1999/2026"
+    },
+    {
+      "check": "pr_sum yearly null_pct",
+      "status": "ok",
+      "note": "no year >5% null outside 1999/2026"
+    },
+    {
+      "check": "rh_mean yearly null_pct",
+      "status": "ok",
+      "note": "no year >5% null outside 1999/2026"
+    },
+    {
+      "check": "rs_mean yearly null_pct",
+      "status": "ok",
+      "note": "no year >5% null outside 1999/2026"
+    },
+    {
+      "check": "tmax_mean by regiao_sigla",
+      "status": "ok",
+      "detail": [
+        {
+          "regiao": "S",
+          "null_pct": 1.2395,
+          "n": 1625715
+        },
+        {
+          "regiao": "CO",
+          "null_pct": 1.0183,
+          "n": 637455
+        },
+        {
+          "regiao": "NE",
+          "null_pct": 0.8637,
+          "n": 2448810
+        },
+        {
+          "regiao": "SE",
+          "null_pct": 0.7015,
+          "n": 2276820
+        },
+        {
+          "regiao": "N",
+          "null_pct": 0.5128,
+          "n": 614250
+        },
+        {
+          "regiao": null,
+          "null_pct": 0.5128,
+          "n": 1365
+        }
+      ]
+    },
+    {
+      "check": "tmin_mean by regiao_sigla",
+      "status": "ok",
+      "detail": [
+        {
+          "regiao": "S",
+          "null_pct": 1.1074,
+          "n": 1625715
+        },
+        {
+          "regiao": "NE",
+          "null_pct": 0.8637,
+          "n": 2448810
+        },
+        {
+          "regiao": "N",
+          "null_pct": 0.6877,
+          "n": 614250
+        },
+        {
+          "regiao": "SE",
+          "null_pct": 0.6072,
+          "n": 2276820
+        },
+        {
+          "regiao": "CO",
+          "null_pct": 0.5128,
+          "n": 637455
+        },
+        {
+          "regiao": null,
+          "null_pct": 0.5128,
+          "n": 1365
+        }
+      ]
+    },
+    {
+      "check": "pr_sum by regiao_sigla",
+      "status": "ok",
+      "detail": [
+        {
+          "regiao": "CO",
+          "null_pct": 0.5128,
+          "n": 637455
+        },
+        {
+          "regiao": "S",
+          "null_pct": 0.5128,
+          "n": 1625715
+        },
+        {
+          "regiao": null,
+          "null_pct": 0.5128,
+          "n": 1365
+        },
+        {
+          "regiao": "SE",
+          "null_pct": 0.5128,
+          "n": 2276820
+        },
+        {
+          "regiao": "N",
+          "null_pct": 0.5128,
+          "n": 614250
+        },
+        {
+          "regiao": "NE",
+          "null_pct": 0.5128,
+          "n": 2448810
+        }
+      ]
+    },
+    {
+      "check": "rh_mean by regiao_sigla",
+      "status": "ok",
+      "detail": [
+        {
+          "regiao": "CO",
+          "null_pct": 1.0183,
+          "n": 637455
+        },
+        {
+          "regiao": "NE",
+          "null_pct": 0.8637,
+          "n": 2448810
+        },
+        {
+          "regiao": "S",
+          "null_pct": 0.8431,
+          "n": 1625715
+        },
+        {
+          "regiao": "SE",
+          "null_pct": 0.56,
+          "n": 2276820
+        },
+        {
+          "regiao": "N",
+          "null_pct": 0.5128,
+          "n": 614250
+        },
+        {
+          "regiao": null,
+          "null_pct": 0.5128,
+          "n": 1365
+        }
+      ]
+    },
+    {
+      "check": "rs_mean by regiao_sigla",
+      "status": "ok",
+      "detail": [
+        {
+          "regiao": "N",
+          "null_pct": 1.7368,
+          "n": 614250
+        },
+        {
+          "regiao": "CO",
+          "null_pct": 1.1868,
+          "n": 637455
+        },
+        {
+          "regiao": "SE",
+          "null_pct": 0.8902,
+          "n": 2276820
+        },
+        {
+          "regiao": "NE",
+          "null_pct": 0.8637,
+          "n": 2448810
+        },
+        {
+          "regiao": "S",
+          "null_pct": 0.7771,
+          "n": 1625715
+        },
+        {
+          "regiao": null,
+          "null_pct": 0.5128,
+          "n": 1365
+        }
+      ]
+    },
+    {
+      "check": "columns with >1% null outside known gap set",
+      "status": "ok",
+      "columns": []
+    }
+  ],
+  "verdict": {
+    "integrity_ok": true,
+    "expected_tests_mismatch": 0,
+    "unexpected_findings": 0,
+    "overall": "PASS"
+  }
+}
