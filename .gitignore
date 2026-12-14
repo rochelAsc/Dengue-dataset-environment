@@ -26,3 +26,6 @@ deposit/zenodo_package/zenodo_deposition.json
 deposit/zenodo_package/zenodo_published.json
 .cursor/
 
+
+token.txt
+

@@ -49,5 +49,6 @@ See [`docs/project/FINGERPRINT_FREEZE.md`](docs/project/FINGERPRINT_FREEZE.md).
 
 ## Cite
 
-Dataset: Andrey, R. (2026). Dengue Brasil 2000–2025: municipality × CDC-week analytical panel. Zenodo. https://doi.org/10.5281/zenodo.25153215  
+Dataset: Andrey, R. (2026). Dengue Brasil 2000–2025: municipality × CDC-week analytical panel. Zenodo. https://doi.org/10.5281/zenodo.25174434 (concept: https://doi.org/10.5281/zenodo.25153214)  
+
 Code: https://github.com/rochelAsc/Dengue-dataset-environment

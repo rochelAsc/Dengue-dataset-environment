@@ -8,7 +8,8 @@ Usage:
   set ZENODO_TOKEN=...
   python deposit/upload_zenodo.py
   python deposit/upload_zenodo.py --deposition-id 25153215 --publish-only
-  python deposit/upload_zenodo.py --publish
+  python deposit/upload_zenodo.py --discard 25160706
+  python deposit/upload_zenodo.py --new-version 25153215 --only DICIONARIO_DE_DADOS.md --publish
   python deposit/upload_zenodo.py --sandbox
 """
 from __future__ import annotations
@@ -103,25 +104,69 @@ def load_saved_deposition_id() -> int | None:
         return None
 
 
-def iter_upload_files() -> list[tuple[str, Path]]:
+def iter_upload_files(
+    *,
+    only: set[str] | None = None,
+    skip_binaries: bool = False,
+) -> list[tuple[str, Path]]:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     out: list[tuple[str, Path]] = []
-    for b in manifest["binaries"]:
-        p = Path(b["local_path"])
-        if not p.exists():
-            raise FileNotFoundError(p)
-        out.append((b["deposit_name"], p))
+    if not skip_binaries:
+        for b in manifest["binaries"]:
+            p = Path(b["local_path"])
+            if not p.exists():
+                raise FileNotFoundError(p)
+            out.append((b["deposit_name"], p))
     for p in sorted(PKG.iterdir()):
         if p.is_file() and p.name not in SKIP_UPLOAD_NAMES:
             out.append((p.name, p))
+    if only is not None:
+        wanted = {n.lower() for n in only}
+        out = [(n, p) for n, p in out if n.lower() in wanted]
+        found = {n.lower() for n, _ in out}
+        missing = sorted(wanted - found)
+        if missing:
+            raise FileNotFoundError(f"--only names not found locally: {missing}")
     return out
+
+
+def discard_deposition(base: str, dep_id: int, headers: dict) -> None:
+    r = requests.post(
+        f"{base}/deposit/depositions/{dep_id}/actions/discard",
+        headers=headers,
+        timeout=120,
+    )
+    if r.status_code == 410:
+        print(f"Deposition {dep_id} already gone (410)")
+        return
+    r.raise_for_status()
+    print(f"Discarded deposition {dep_id}")
+
+
+def create_new_version(base: str, published_id: int, headers: dict) -> dict:
+    """Start a new version draft from a published record; return the new draft."""
+    r = requests.post(
+        f"{base}/deposit/depositions/{published_id}/actions/newversion",
+        headers=headers,
+        timeout=120,
+    )
+    r.raise_for_status()
+    payload = r.json()
+    latest = payload.get("links", {}).get("latest_draft")
+    if not latest:
+        raise RuntimeError(f"newversion response missing latest_draft: {payload}")
+    r2 = requests.get(latest, headers=headers, timeout=60)
+    r2.raise_for_status()
+    draft = r2.json()
+    print(f"New version draft {draft['id']} (from published {published_id})")
+    return draft
 
 
 def list_remote_files(base: str, dep_id: int, headers: dict) -> dict[str, dict]:
     r = requests.get(
         f"{base}/deposit/depositions/{dep_id}/files",
         headers=headers,
-        timeout=60,
+        timeout=300,
     )
     r.raise_for_status()
     return {f["filename"]: f for f in r.json()}
@@ -151,7 +196,12 @@ def upload_file(
                     f"{bucket}/{name}",
                     data=fh,
                     headers={**headers, "Content-Type": "application/octet-stream"},
-                    timeout=None,
+                    timeout=300,
+                )
+            if r.status_code >= 500:
+                raise requests.exceptions.HTTPError(
+                    f"{r.status_code} server error uploading {name}",
+                    response=r,
                 )
             r.raise_for_status()
             print(f"  ok {name}", flush=True)
@@ -160,6 +210,7 @@ def upload_file(
             requests.exceptions.ConnectionError,
             requests.exceptions.Timeout,
             requests.exceptions.ChunkedEncodingError,
+            requests.exceptions.HTTPError,
         ) as exc:
             last_err = exc
             print(f"  RETRY {name}: {exc}", flush=True)
@@ -206,16 +257,61 @@ def resolve_deposition(
     return dep
 
 
-def update_metadata(base: str, dep_id: int, headers: dict) -> dict:
-    r = requests.put(
-        f"{base}/deposit/depositions/{dep_id}",
-        data=json.dumps(METADATA),
-        headers={**headers, "Content-Type": "application/json"},
-        timeout=60,
-    )
-    r.raise_for_status()
-    print("Metadata updated")
-    return r.json()
+def update_metadata(
+    base: str,
+    dep_id: int,
+    headers: dict,
+    *,
+    retries: int = 4,
+    required: bool = True,
+) -> dict | None:
+    # Drop empty communities — some Zenodo drafts 500 on "communities": [].
+    payload = json.loads(json.dumps(METADATA))
+    payload.get("metadata", {}).pop("communities", None)
+    creators = payload.get("metadata", {}).get("creators") or []
+    for c in creators:
+        if c.get("affiliation") == "":
+            c.pop("affiliation", None)
+
+    delay = 3.0
+    last: requests.Response | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            r = requests.put(
+                f"{base}/deposit/depositions/{dep_id}",
+                data=json.dumps(payload),
+                headers={**headers, "Content-Type": "application/json"},
+                timeout=180,
+            )
+            last = r
+            if r.status_code >= 500:
+                print(
+                    f"Metadata PUT {r.status_code} "
+                    f"(attempt {attempt}/{retries}); retrying...",
+                    flush=True,
+                )
+                time.sleep(delay)
+                delay = min(delay * 2, 60.0)
+                continue
+            r.raise_for_status()
+            print("Metadata updated")
+            return r.json()
+        except (
+            requests.exceptions.Timeout,
+            requests.exceptions.ConnectionError,
+        ) as exc:
+            print(
+                f"Metadata PUT network error (attempt {attempt}/{retries}): {exc}",
+                flush=True,
+            )
+            time.sleep(delay)
+            delay = min(delay * 2, 60.0)
+    body = (last.text[:400] if last is not None else "")
+    msg = f"Metadata update failed after {retries} attempts. {body}"
+    if required:
+        raise RuntimeError(msg)
+    print(f"WARN: {msg} — continuing without metadata refresh")
+    return None
 
 
 def sync_uploads(
@@ -224,11 +320,19 @@ def sync_uploads(
     dep: dict,
     headers: dict,
     force: bool,
+    only: set[str] | None = None,
+    skip_binaries: bool = False,
 ) -> None:
     dep_id = dep["id"]
     bucket = dep["links"]["bucket"]
-    remote = list_remote_files(base, dep_id, headers)
-    for name, path in iter_upload_files():
+    remote: dict[str, dict] = {}
+    if not force:
+        try:
+            remote = list_remote_files(base, dep_id, headers)
+        except requests.exceptions.RequestException as exc:
+            print(f"  warn: could not list remote files ({exc}); uploading")
+            force = True
+    for name, path in iter_upload_files(only=only, skip_binaries=skip_binaries):
         local_size = path.stat().st_size
         info = remote.get(name)
         if info and not force:
@@ -294,6 +398,37 @@ def main() -> int:
         action="store_true",
         help="Re-upload even when remote filesize matches",
     )
+    ap.add_argument(
+        "--discard",
+        type=int,
+        default=None,
+        metavar="ID",
+        help="Discard an unpublished draft deposition and exit",
+    )
+    ap.add_argument(
+        "--new-version",
+        type=int,
+        default=None,
+        metavar="ID",
+        help="Create a new-version draft from a published deposition id",
+    )
+    ap.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        metavar="NAME",
+        help="Upload only these filenames (repeatable); implies skip other binaries",
+    )
+    ap.add_argument(
+        "--skip-binaries",
+        action="store_true",
+        help="Do not upload parquet binaries from MANIFEST",
+    )
+    ap.add_argument(
+        "--skip-metadata",
+        action="store_true",
+        help="Do not PUT metadata (useful when Zenodo returns intermittent 5xx)",
+    )
     args = ap.parse_args()
 
     token = os.environ.get("ZENODO_TOKEN") or os.environ.get("ZENODO_ACCESS_TOKEN")
@@ -311,34 +446,52 @@ def main() -> int:
     base = api_base(args.sandbox)
     headers = auth_headers(token)
 
-    if args.publish_only and args.deposition_id is None and load_saved_deposition_id() is None:
-        print(
-            "ERROR: --publish-only needs --deposition-id or zenodo_deposition.json",
-            file=sys.stderr,
-        )
-        return 2
+    if args.discard is not None:
+        discard_deposition(base, args.discard, headers)
+        return 0
 
-    dep = resolve_deposition(
-        base=base,
-        headers=headers,
-        deposition_id=args.deposition_id,
-        force_new=args.force_new and not args.publish_only,
-    )
+    only: set[str] | None = set(args.only) if args.only else None
+    skip_binaries = bool(args.skip_binaries or only)
+
+    if args.new_version is not None:
+        dep = create_new_version(base, args.new_version, headers)
+    else:
+        if args.publish_only and args.deposition_id is None and load_saved_deposition_id() is None:
+            print(
+                "ERROR: --publish-only needs --deposition-id or zenodo_deposition.json",
+                file=sys.stderr,
+            )
+            return 2
+
+        dep = resolve_deposition(
+            base=base,
+            headers=headers,
+            deposition_id=args.deposition_id,
+            force_new=args.force_new and not args.publish_only,
+        )
+
     dep_id = dep["id"]
 
-    if dep.get("submitted") or dep.get("state") == "done":
+    if (dep.get("submitted") or dep.get("state") == "done") and args.new_version is None:
         doi = dep.get("doi") or dep.get("metadata", {}).get("doi")
         print(f"Deposition {dep_id} already published (DOI={doi})")
+        print("Use --new-version <id> to mint an updated release.")
         STATE_PATH.write_text(json.dumps(dep, indent=2), encoding="utf-8")
         return 0
 
-    dep = update_metadata(base, dep_id, headers) or dep
-    # refresh after metadata PUT
-    r = requests.get(f"{base}/deposit/depositions/{dep_id}", headers=headers, timeout=60)
+    if not args.skip_metadata:
+        updated = update_metadata(
+            base, dep_id, headers, required=not bool(args.only)
+        )
+        if updated:
+            dep = updated
+    else:
+        print("Skipping metadata PUT (--skip-metadata)")
+    r = requests.get(f"{base}/deposit/depositions/{dep_id}", headers=headers, timeout=120)
     r.raise_for_status()
     dep = r.json()
 
-    if args.publish_only:
+    if args.publish_only and args.new_version is None and only is None:
         remote = list_remote_files(base, dep_id, headers)
         expected = {name for name, _ in iter_upload_files()}
         missing = sorted(expected - set(remote))
@@ -347,13 +500,21 @@ def main() -> int:
             for name in missing:
                 print(f"  - {name}")
             sync_uploads(
-                base=base, dep=dep, headers=headers, force=args.force_reupload
+                base=base,
+                dep=dep,
+                headers=headers,
+                force=args.force_reupload,
             )
         else:
             print(f"All {len(expected)} expected files present; skip upload")
     else:
         sync_uploads(
-            base=base, dep=dep, headers=headers, force=args.force_reupload
+            base=base,
+            dep=dep,
+            headers=headers,
+            force=True if only else args.force_reupload,
+            only=only,
+            skip_binaries=skip_binaries,
         )
 
     r = requests.get(f"{base}/deposit/depositions/{dep_id}", headers=headers, timeout=60)

@@ -51,6 +51,6 @@ Creative Commons Attribution 4.0 International (CC BY 4.0).
 
 ## Cite
 
-Andrey, R. (2026). Dengue Brasil 2000–2025: municipality × CDC-week analytical panel. Zenodo. https://doi.org/10.5281/zenodo.25153215
+Andrey, R. (2026). Dengue Brasil 2000–2025: municipality × CDC-week analytical panel. Zenodo. https://doi.org/10.5281/zenodo.25174434 (concept: https://doi.org/10.5281/zenodo.25153214)
 
 Code: https://github.com/rochelAsc/Dengue-dataset-environment

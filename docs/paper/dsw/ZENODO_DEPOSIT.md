@@ -23,16 +23,17 @@ DSW requires a **public download URL at submission** (Zenodo / Figshare / OSF / 
 - **Creators:** (fill)  
 - **Keywords:** dengue, SINAN, BR-DWGD, panel data, Brazil, epidemiological week, data engineering  
 - **Related identifiers:** this GitHub repo; future paper DOI  
-- **Published DOI:** https://doi.org/10.5281/zenodo.25153215  
+- **Published DOI (v2):** https://doi.org/10.5281/zenodo.25174434  
 - **Concept DOI:** https://doi.org/10.5281/zenodo.25153214  
-- **Record:** https://zenodo.org/records/25153215  
+- **Record:** https://zenodo.org/records/25174434  
+- **v1:** https://doi.org/10.5281/zenodo.25153215  
 
 ## GitHub cite block (README)
 
 ```markdown
 ## Cite
 
-Dataset: Andrey, R. (2026). Dengue Brasil 2000–2025: municipality × CDC-week analytical panel. Zenodo. https://doi.org/10.5281/zenodo.25153215
+Dataset: Andrey, R. (2026). Dengue Brasil 2000–2025: municipality × CDC-week analytical panel. Zenodo. https://doi.org/10.5281/zenodo.25174434
 Code: https://github.com/rochelAsc/Dengue-dataset-environment
 ```
 
@@ -42,16 +43,15 @@ Code: https://github.com/rochelAsc/Dengue-dataset-environment
 2. [x] Re-run `python src/dengue_panel/audit/auditar_lacunas_principal.py` → **PASS** (`docs/paper/dsw/deposit/AUDIT_LACUNAS.md`)  
 3. [x] Confirm invariants: 80 / 7_604_415 / 21_587_091  
 4. [x] Write `SHA256SUMS.txt` (+ package under `deposit/zenodo_package/`)  
-5. [x] Upload + publish deposition **25153215**; DOI pasted into `OUTLINE.md` + README (2026-12-13)  
-
-**Note:** orphan incomplete draft **25160706** (failed mid-upload) — discard in Zenodo UI if still present. Revoke any token that appeared in chat/terminal.
+5. [x] Upload + publish v1 **25153215**; v2 **25174434** (fixed dictionary/audit sidecars); DOI in `OUTLINE.md` + README  
+6. [x] Discard orphan draft **25160706**
 
 ### Upload / republish helpers
 
 ```bash
 # token: https://zenodo.org/account/settings/applications/  (deposit:write + deposit:actions)
 set ZENODO_TOKEN=...
-python deposit/upload_zenodo.py                                    # reuses saved draft id if present
-python deposit/upload_zenodo.py --deposition-id 25153215 --publish-only
+python deposit/upload_zenodo.py --new-version 25174434 --only README_ZENODO.md --publish
+python deposit/upload_zenodo.py --deposition-id <DRAFT> --skip-metadata --publish-only
 ```
 
